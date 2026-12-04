@@ -229,6 +229,7 @@ def top_weighted(vocab: np.ndarray, weights: np.ndarray, k: int = 15) -> list[tu
 def analyze(resume_text: str, jd_text: str,
             use_semantic: bool = True,
             use_ai: bool = False) -> AnalysisResult:
+    """The `analyze` function takes two strings representing a resume and a job description, optional boolean flags for using semantic analysis and AI scoring, and returns an `AnalysisResult` object containing various metrics and details about the match between the resume and job description."""
     if not resume_text.strip():
         raise ValueError("Resume text is empty. Check the PDF or paste content.")
     if not jd_text.strip():
