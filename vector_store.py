@@ -192,7 +192,7 @@ def list_candidates() -> list[dict]:
     data = col.get()
     out = []
     for i, cid in enumerate(data.get("ids", [])):
-        meta = data["metadatas"][i] if data.get("metadatas") else {}
+        meta = data.get("metadatas", [])[i] if data.get("metadatas") and i < len(data.get("metadatas")) else {}
         out.append({
             "candidate_id": cid,
             "name": meta.get("name", "Unknown"),
